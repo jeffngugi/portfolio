@@ -26,7 +26,7 @@
       "pinned": true
     },
     {
-      "title": "Chadda",
+      "title": "Chandaa",
       "description": "Digital savings-group (chama) platform for Kenya with M-Pesa integration. Built the NestJS / TypeORM backend: role- and resource-based permissions and REST endpoints consumed by React web and React Native clients.",
       "tags": [
         "NestJS",
@@ -36,6 +36,7 @@
         "Docker",
         "ReactJS"
       ],
+      "link": "https://chandaa.com/",
       "pinned": true
     },
     {

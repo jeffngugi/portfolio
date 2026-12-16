@@ -1,18 +1,45 @@
 ---
 import { about } from "../data/data.js";
+
+// The About text is stored as one field; blank lines separate blocks.
+// A block starting with "### " is a subheading; a block whose lines all
+// start with "- " is a list; anything else is a paragraph.
+const blocks = about.about
+  .split(/\n\s*\n/)
+  .map((b) => b.trim())
+  .filter(Boolean)
+  .map((b) => {
+    if (b.startsWith("### ")) return { type: "heading", text: b.slice(4) };
+    const lines = b.split("\n").map((l) => l.trim());
+    if (lines.every((l) => l.startsWith("- ")))
+      return { type: "list", items: lines.map((l) => l.slice(2)) };
+    return { type: "paragraph", text: b };
+  });
 ---
 
 <div class='flex flex-col gap-2 mt-10 scroll-mt-14' id='about'>
   <h2 class="text-xl font-medium before:content-['>'] before:mr-1">About</h2>
-  <div class='flex gap-2 flex-col'>
-    <p class='text-base text-base-content/80'>{about.about}</p>
+  <div class='flex gap-3 flex-col'>
+    {
+      blocks.map((block) =>
+        block.type === "heading" ? (
+          <h3 class='text-base font-medium mt-2'>{block.text}</h3>
+        ) : block.type === "list" ? (
+          <ul class='list-disc pl-5 text-base text-base-content/80 flex flex-col gap-1'>
+            {block.items.map((item) => <li>{item}</li>)}
+          </ul>
+        ) : (
+          <p class='text-base text-base-content/80'>{block.text}</p>
+        )
+      )
+    }
     <p class='text-base text-base-content/80'>
-      If you've got any questions or just feel like chatting, send me an
+      Want to talk about an engineering role in mobile, backend or test
+      automation, where I can own features end to end? Email me at{" "}
       <a
         href={`mailto:${about.email}`}
-        class='font-bold hover:underline cursor-pointer'>(Email)</a
-      >
-      I'd love to hear from you.
+        class='font-bold hover:underline cursor-pointer'>{about.email}</a
+      >.
     </p>
   </div>
 </div>
